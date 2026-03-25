@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Travel Buddy Finder</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      background: linear-gradient(180deg,#0f172a 0%, #071033 100%);
+      color: #e6eef8;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 28px;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(2,6,23,0.6);
+    }
+    h1 { margin: 0 0 14px; font-size: 22px; }
+    label { display:block; margin-top:12px; font-size:14px; color:#cfe3ff; }
+    input[type="text"], input[type="date"] {
+      width:100%;
+      padding:10px 12px;
+      margin-top:6px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.02);
+      color: #e6eef8;
+      outline:none;
+      box-sizing:border-box;
+    }
+    input[type="text"]::placeholder { color: #9fb7d9; }
+    .row { display:flex; gap:12px; }
+    .row .half { flex:1; }
+    button {
+      margin-top:18px;
+      width:100%;
+      padding:10px 12px;
+      background: linear-gradient(90deg,#2563eb,#7c3aed);
+      border:none;
+      color:white;
+      font-weight:600;
+      border-radius:10px;
+      cursor:pointer;
+      box-shadow: 0 6px 18px rgba(124,58,237,0.25);
+    }
+    .note { margin-top:12px; font-size:13px; color:#bcd7ff; opacity:0.9; }
+    footer { text-align:center; margin-top:14px; font-size:12px; color:#93b6ea; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Travel Buddy Finder ✈️</h1>
+
+    <form action="/submit" method="POST">
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" placeholder="e.g. Aastha" required>
+
+      <label for="destination">Destination</label>
+      <input id="destination" name="destination" type="text" placeholder="City or place (case-insensitive is better)" required>
+
+      <div class="row">
+        <div class="half">
+          <label for="start_date">Start date</label>
+          <input id="start_date" name="start_date" type="date" required>
+        </div>
+        <div class="half">
+          <label for="end_date">End date</label>
+          <input id="end_date" name="end_date" type="date" required>
+        </div>
+      </div>
+
+      <button type="submit">Find my travel buddies</button>
+      <p class="note">The system will store this entry in the database and show other users traveling to the same destination with overlapping dates.</p>
+    </form>
+
+    <footer>Save &amp; run <code>python project.py</code> then open <strong>http://127.0.0.1:5000</strong></footer>
+  </div>
+</body>
+</html>
